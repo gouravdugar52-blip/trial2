@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Shree Bee 💖</title>
+
+<!-- ADDED: handwritten font -->
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500&display=swap" rel="stylesheet">
+
+<style>
+body {
+  margin:0;
+  font-family: Arial;
+  text-align:center;
+  background: linear-gradient(to top,#ffe6f0,#fff);
+  overflow-x:hidden;
+}
+
+/* sections */
+.section { display:none; padding:20px; }
+.active { display:block; }
+
+/* buttons */
+button {
+  margin:10px;
+  padding:12px 20px;
+  border:none;
+  border-radius:10px;
+  background:#ff4d88;
+  color:#fff;
+  font-size:16px;
+  cursor:pointer;
+}
+
+/* scratch */
+#scratchContainer {
+  position:relative;
+  display:inline-block;
+  border:4px solid red;
+  border-radius:12px;
+  background:yellow;
+}
+#scratchCanvas {
+  position:absolute;
+  top:0;
+  left:0;
+}
+
+/* envelope */
+.envelope {
+  font-size:90px;
+  cursor:pointer;
+  animation:pulse 1.5s infinite;
+}
+@keyframes pulse {
+  0%{transform:scale(1)}
+  50%{transform:scale(1.15)}
+  100%{transform:scale(1)}
+}
+
+/* popup */
+#letterPopup {
+  position:fixed;
+  top:0; left:0;
+  width:100%; height:100%;
+  background:rgba(0,0,0,0.6);
+  display:none;
+  justify-content:center;
+  align-items:center;
+}
+#letterBox {
+  background:#fff;
+  padding:20px;
+  border-radius:12px;
+  width:80%;
+  max-width:400px;
+  text-align:left;
+  z-index:2;
+}
+
+/* floating images */
+.float-img {
+  position:absolute;
+  width:100px;
+  animation:floatUp 10s linear infinite;
+  opacity:0.8;
+  z-index:1;
+}
+@keyframes floatUp {
+  from { transform:translateY(100vh); }
+  to { transform:translateY(-20vh); }
+}
+
+/* bees */
+.emoji {
+  position:absolute;
+  font-size:30px;
+  animation:fly 7s linear forwards;
+}
+@keyframes fly {
+  to { transform:translateY(-100vh); opacity:0; }
+}
+
+/* glow */
+.glow {
+  animation: glow 1s infinite alternate;
+}
+@keyframes glow {
+  from { box-shadow:0 0 5px pink; }
+  to { box-shadow:0 0 20px red; }
+}
+
+/* heart layout */
+#heart {
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:8px;
+}
+.row { display:flex; gap:8px; }
+.emojiBtn { font-size:32px; cursor:pointer; }
+
+/* ================== ADDED: POEM STYLING ================== */
+#poemPage {
+  margin-top:20px;
+  padding:20px;
+  max-width:500px;
+  margin-left:auto;
+  margin-right:auto;
+  background:#fffaf0;
+  border-radius:12px;
+  box-shadow:0 0 20px rgba(0,0,0,0.2);
+  font-family:'Dancing Script', cursive;
+  font-size:20px;
+  line-height:1.8;
+  text-align:left;
+  font-weight:bold;
+  transform:rotate(-1deg);
+}
+
+#typedText::after {
+  content:"|";
+  animation:blink 1s infinite;
+}
+@keyframes blink {
+  0%,100%{opacity:0}
+  50%{opacity:1}
+}
+
+@media(max-width:480px){
+  #poemPage{
+    font-size:16px;
+    padding:15px;
+  }
+}
+/* ======================================================== */
+
+</style>
+</head>
+
+<body>
+
+<!-- ADDED: MUSIC -->
+<audio id="bgMusic" loop>
+  <source src="https://www.bensound.com/bensound-music/bensound-love.mp3" type="audio/mp3">
+</audio>
+
+<!-- SECTION 1 -->
+<div id="s1" class="section active">
+  <img src="https://i.postimg.cc/Ny43bc76/cake.avif" width="220"><br>
+  <h3>kindly accept this small gesture from my side</h3>
+  <button onclick="go(2)">accepted</button>
+</div>
+
+<!-- SCRATCH -->
+<div id="s2" class="section">
+  <h3>Scratch to reveal 🎁</h3>
+
+  <div id="scratchContainer">
+    <div style="width:250px;height:150px;display:flex;align-items:center;justify-content:center;">
+      You are the best, SHREE BEE 🐝
+    </div>
+    <canvas id="scratchCanvas" width="250" height="150"></canvas>
+  </div><br>
+
+  <button onclick="go(3)">next</button>
+</div>
+
+<!-- QUESTION -->
+<div id="s3" class="section">
+  <h3>would you like Gourav to be your best friend?</h3>
+  <button onclick="yesPath()">yes</button>
+  <button onclick="noPath()">no</button>
+</div>
+
+<!-- dynamic -->
+<div id="dynamic" class="section"></div>
+
+<!-- LETTER -->
+<div id="letterPopup">
+  <div id="letterBox"></div>
+</div>
+
+<!-- FIND US -->
+<div id="findUs" class="section">
+  <h2>FIND US ❤️</h2>
+
+  <div id="heart">
+
+    <div class="row">
+      <div></div>
+      <div class="emojiBtn" onclick="wrongEmoji()">🤗</div>
+      <div class="emojiBtn" onclick="correctEmoji()">❤️</div>
+      <div class="emojiBtn" onclick="wrongEmoji()">🌸</div>
+      <div></div>
+    </div>
+
+    <div class="row">
+      <div class="emojiBtn" onclick="wrongEmoji()">🧸</div>
+      <div class="emojiBtn" onclick="wrongEmoji()">☕</div>
+      <div class="emojiBtn" onclick="wrongEmoji()">🌧️</div>
+      <div class="emojiBtn" onclick="wrongEmoji()">🚗</div>
+      <div class="emojiBtn" onclick="wrongEmoji()">🍫</div>
+    </div>
+
+  </div>
+
+  <div id="findResult"></div>
+</div>
+
+<script>
+
+/* navigation */
+function go(n){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.getElementById('s'+n).classList.add('active');
+}
+
+/* scratch */
+let canvas=document.getElementById("scratchCanvas");
+let ctx=canvas.getContext("2d");
+ctx.fillStyle="gray";
+ctx.fillRect(0,0,250,150);
+
+let isDown=false;
+canvas.onmousedown=()=>isDown=true;
+canvas.onmouseup=()=>isDown=false;
+canvas.onmousemove=e=>{
+ if(isDown){
+   let r=canvas.getBoundingClientRect();
+   ctx.clearRect(e.clientX-r.left,e.clientY-r.top,20,20);
+ }
+};
+
+/* bees */
+function bees(){
+  for(let i=0;i<30;i++){
+    let e=document.createElement("div");
+    e.className="emoji";
+    e.innerHTML=Math.random()>0.5?"🐝":"💖";
+    e.style.left=Math.random()*100+"%";
+    document.body.appendChild(e);
+    setTimeout(()=>e.remove(),7000);
+  }
+}
+
+/* YES FLOW */
+function yesPath(){
+  bees();
+  document.getElementById("s3").classList.remove("active");
+
+  let d=document.getElementById("dynamic");
+  d.classList.add("active");
+
+  d.innerHTML=`⚠️⚠️Kindly beware that this package comes along with a lot of chaos and stupidity⚠️⚠️`;
+
+  setTimeout(()=>{
+    d.innerHTML=`
+    would you like to lock in your answer for life or need some time to reconsider your option<br><br>
+    <button onclick="finalYes()">yes, i would like to continue</button>
+    <button onclick="needTime()">no, I'll need some time</button>
+    `;
+  },2000);
+}
+
+/* NO FLOW */
+function noPath(){
+  document.getElementById("s3").classList.remove("active");
+  let d=document.getElementById("dynamic");
+  d.classList.add("active");
+
+  d.innerHTML=`
+  So you’re saying no… to unlimited chaos and stupidity? 🤨<br><br>
+  <button onclick="yesPath()">yes, i would like Gourav to be my best friend</button>
+  <button onclick="wrongNo()">no, i have thought about it</button>
+  `;
+}
+
+function wrongNo(){
+  let d=document.getElementById("dynamic");
+  d.innerHTML=`
+  Wrong answer detected 🚨 please reconsider. <br><br>
+  <button onclick="yesPath()">yes i choose gourav as my best friend</button>
+  <button onclick="finalNo()">NO, this is final</button>
+  `;
+}
+
+function finalNo(){
+  let d=document.getElementById("dynamic");
+  d.innerHTML=`
+  Your application has been… noted 😢<br>
+  Wise option selected. Emotional damage pending.<br><br>
+  <div class="envelope" onclick="openLetter('no')">📩</div>
+  `;
+}
+
+function needTime(){
+  document.getElementById("dynamic").innerHTML=`
+  your choice HAS BEEN noted and the same will be informed to the cutie cupcake team.<br>
+  once you have made your decision, kindly update us the same.<br>
+  patiently waiting yours truly cutie cupcake.
+  `;
+}
+
+/* FINAL YES */
+function finalYes(){
+  bees();
+  document.getElementById("dynamic").innerHTML=`
+  <div class="envelope" onclick="openLetter('yes')">📩 OPEN ME</div>
+  `;
+}
+
+/* LETTER */
+function openLetter(type){
+  document.getElementById("letterPopup").style.display="flex";
+
+  if(type==="yes"){
+    document.getElementById("letterBox").innerHTML=`
+    <b>Dear Shree Bee 🐝💖</b><br><br>
+    i am lost for words to thank you enough, but I want you to know that my heart is full of love for you.
+    you make my days brighter and happier.
+    i am so grateful to have you in my life.<br><br>
+    - yours truly cutie 💖<br><br>
+    <a href="https://open.spotify.com/search/belong%20together" target="_blank">🎵 belong together</a>
+    `;
+    floatingImages();
+  } else {
+    document.getElementById("letterBox").innerHTML=`
+    its been surprise to me that you choose this option but nonetheless its your decision.
+    however being almost your best friend i would like to reconsider your choice...
+    still rooting for us 💖
+    `;
+  }
+
+  setTimeout(showFindUs,6000);
+}
+
+/* floating images */
+const imgs=[
+"https://i.postimg.cc/nCKSyYy3/Whats-App-Image-2026-03-24-at-23-54-59.jpg",
+"https://i.postimg.cc/CzCr3H3r/Whats-App-Image-2026-03-24-at-23-54-59-(1).jpg",
+"https://i.postimg.cc/4mv2DbD8/Whats-App-Image-2026-03-24-at-23-54-59-(2).jpg",
+"https://i.postimg.cc/565Khqh8/Whats-App-Image-2026-03-24-at-23-54-59-(3).jpg",
+"https://i.postimg.cc/JG3YfcfS/Whats-App-Image-2026-03-24-at-23-55-00.jpg",
+"https://i.postimg.cc/jL63pQpF/Whats-App-Image-2026-03-24-at-23-55-00-(1).jpg",
+"https://i.postimg.cc/dLRNbmb4/Whats-App-Image-2026-03-24-at-23-55-00-(2).jpg",
+"https://i.postimg.cc/KR7p6r6W/Whats-App-Image-2026-03-24-at-23-55-01.jpg",
+"https://i.postimg.cc/565KhqhG/Whats-App-Image-2026-03-24-at-23-55-01-(1).jpg"
+];
+
+function floatingImages(){
+  setInterval(()=>{
+    let img=document.createElement("img");
+    img.src=imgs[Math.floor(Math.random()*imgs.length)];
+    img.className="float-img";
+    img.style.left=Math.random()*100+"%";
+    document.body.appendChild(img);
+    setTimeout(()=>img.remove(),10000);
+  },1000);
+}
+
+/* FIND US */
+function showFindUs(){
+  document.getElementById("letterPopup").style.display="none";
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.getElementById("findUs").classList.add("active");
+}
+
+/* UPDATED: only added poem trigger */
+function correctEmoji(){
+  let r=document.getElementById("findResult");
+  r.innerHTML=`<img src="https://i.postimg.cc/565Khqh8/Whats-App-Image-2026-03-24-at-23-54-59-(3).jpg" width="220"><br><b>BEST FRIENDS FOREVER ❤️</b><div id="poemContainer"></div>`;
+  r.classList.add("glow");
+
+  setTimeout(showPoem,10000);
+}
+
+function wrongEmoji(){
+  let r=document.getElementById("findResult");
+  r.innerHTML=`Oops!!! please try again to find US ❤️`;
+  r.classList.add("glow");
+}
+
+/* ADDED: POEM FUNCTION */
+function showPoem(){
+  let music=document.getElementById("bgMusic");
+  music.volume=0.3;
+  music.play();
+
+  document.getElementById("poemContainer").innerHTML=`
+  <div id="poemPage"><div id="typedText"></div></div>
+  `;
+
+  let text = `💌✨  
+yu hi jee raha tha main,  
+ek pari 🧚‍♀️ ne aake apna jaadu chalaya ✨  
+ab bina baat hi muskuraya karta hu 😊,  
+usne meri duniya ko behetareen banaya 🌍💖.  
+
+uski hasi 😄 mein sukoon sa mil jaata hai,  
+dil bechain ho toh chain mil jata hai 💫,  
+kaise bataun kya asar hai uska mujh par,  
+naam loon toh, dil bhi khush ho jata hai ❤️  
+
+duniya badal jaaye toh bhi kya gaam hai 🌈,  
+jab saath meri best friend hai 🤝💖.  
+log kehte hain kismat se milte hai ache dost 🍀,  
+shayad meri kismat ka sabse khoobsurat hissa hi ho tum 💕✨.`;
+
+  let i=0;
+
+  function type(){
+    if(i < text.length){
+      document.getElementById("typedText").innerHTML += text.charAt(i);
+      i++;
+      setTimeout(type,35);
+    }
+  }
+
+  type();
+}
+
+</script>
+
+</body>
+</html>
